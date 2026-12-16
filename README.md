@@ -1,6 +1,6 @@
 # LMCP — Claude Code Plugin
 
-> Give Claude Code native access to Mail, Calendar, Contacts, Teams, Slack, WhatsApp, OneDrive, Google Drive, Notion, Notes, OmniFocus and more, with tools that run on your computer.
+> Let Claude Code read your Mail, Calendar, Contacts, Teams, OneDrive, Google Drive, Notion, Notes, OmniFocus and more, with tools that run on your computer.
 
 [![npm](https://img.shields.io/npm/v/local-mcp)](https://www.npmjs.com/package/local-mcp)
 [![platform](https://img.shields.io/badge/platform-macOS%20%7C%20Windows-blue)](https://local-mcp.com)
@@ -11,12 +11,16 @@
 ## What this plugin is
 
 This plugin brings LMCP's skills to Claude Code: instructions that help Claude use LMCP's tools for
-email, calendar, files, team chat, messages, daily briefs and more. It contains skills only: no MCP
-server configuration and no executables.
+email, calendar, files, team chat, messages, daily briefs and more. It contains:
 
-The tools themselves come from LMCP, which runs on your computer. Install it from
-[local-mcp.com/download](https://www.local-mcp.com/download?ref=claude-plugin) (macOS 13+ or Windows 10+);
-the installer configures Claude Code for you by adding the `local-mcp` MCP server.
+- **Skills** (markdown). They read and prepare drafts; they never send, post or reply on your behalf.
+  When you want to answer someone, Claude writes the draft (a Mail draft, or the text in the
+  conversation) and you send it from your own app.
+- **The LMCP connector** (`.mcp.json`): the remote MCP server `https://www.local-mcp.com/mcp`
+  (HTTP, OAuth). The plugin declares it, so you don't add any server yourself.
+
+The connector reaches the LMCP app on your computer, which runs the tools. Install the app from
+[local-mcp.com/download](https://www.local-mcp.com/download?ref=claude-plugin) (macOS 13+ or Windows 10+).
 
 ## Install
 
@@ -36,14 +40,10 @@ claude plugin marketplace add colibird-ai/local-mcp-claude-plugin
 claude plugin install local-mcp@local-mcp
 ```
 
-The LMCP installer adds the `local-mcp` server to Claude Code; after installing LMCP, `claude mcp list`
-shows it.
-
-### Without the LMCP app
-
-If you run LMCP's server from npm instead of the app, add it to Claude Code yourself with
-`claude mcp add`, as described in
-[Connect Claude Code to your Mac apps](https://www.local-mcp.com/guides/claude-code-codex-mac).
+**3. Sign in.** The first time Claude uses the connector, Claude Code opens the LMCP sign-in (OAuth);
+approve the connection with your LMCP account. The connector needs Cloud Data Forwarding on in the LMCP
+app: it is on by default on Mac and off on Windows, and approving the connection turns it on. You can
+turn it off with "Cloud access", under "Web AI clients" in the LMCP menu.
 
 ### Other AI tools
 
@@ -63,14 +63,13 @@ Codex, Gemini CLI, Cursor and more: see
 
 | Service | Tools |
 |---------|-------|
-| **Mail** | Read, search, send, reply, move emails · Save attachments · Multiple accounts |
+| **Mail** | Read, search, move emails · Draft replies for you to send · Save attachments · Multiple accounts |
 | **Calendar** | List, create, delete events · Multi-account (iCloud, Google, Exchange) |
 | **Contacts** | Search and list from Contacts.app |
 | **Microsoft Teams** | Read chats and channels from the desktop app |
 | **Slack** | List workspaces/channels · Read and search messages from the desktop app |
-| **WhatsApp** | List chats · Read/search messages · Send text + files *(via the unofficial Wacli client — requires QR-code sign-in; accounts may be restricted for ToS violations)* |
 | **OneDrive** | List, read, write, move, delete, search files |
-| **Microsoft Outlook** | Read, search, send emails · List and create calendar events |
+| **Microsoft Outlook** | Read and search emails · List and create calendar events |
 | **Word / Excel / PowerPoint** | Read and create Office documents |
 | **PDF** | Extract and summarize text |
 | **Reminders** | List, create, complete · Includes Microsoft To Do via macOS sync |
@@ -109,9 +108,9 @@ Create a new Apple Note with a summary of what we discussed today
 
 ## Safety
 
+- The skills never send, post or reply on your behalf: replies are drafts that you send from your own app
 - **Read operations** run immediately with no confirmation
-- **Destructive operations** (send email, delete event, write file) show a preview and ask for confirmation before executing
-- No tool can take any action without a preceding read to verify the correct target
+- **Changes** (create or delete an event, write a file) show a preview and ask for confirmation before executing
 
 ---
 
@@ -127,8 +126,7 @@ routes through an encrypted relay. Details: https://local-mcp.com/en/privacy
 ## Requirements
 
 - macOS 13 Ventura or later (Apple Silicon or Intel), or Windows 10 or later
-- LMCP installed ([download](https://www.local-mcp.com/download?ref=claude-plugin)), or its server added
-  with `claude mcp add` ([guide](https://www.local-mcp.com/guides/claude-code-codex-mac))
+- LMCP installed ([download](https://www.local-mcp.com/download?ref=claude-plugin)), signed in, with Cloud Data Forwarding on
 
 ---
 
